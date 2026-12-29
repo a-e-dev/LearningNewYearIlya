@@ -11,7 +11,8 @@ const defaultState = {
   mistakes: {},
   bestScore: 0,
   sound: false,
-  completed: false
+  completed: false,
+  openedGifts: []
 };
 
 let state = loadState();
@@ -103,6 +104,15 @@ const secretData = {
   terminal: 'Желание загадано'
 };
 
+const giftData = {
+  hours: { number: '5 месяцев', title: 'ArcheryShop вырос на глазах', text: 'С июля по декабрь проект прошёл путь от первых моделей и базы данных до авторизации, админки, корзины и оформления заказов.', detail: 'Первый коммит — 24 июля. Последний в этом году — 24 декабря. Настоящий пет-проект, а не одно занятие.' },
+  code: { number: '8 221', title: 'строка исходного кода', text: 'Именно столько строк Python, HTML, CSS и JavaScript сейчас в основном репозитории ArcheryShop.', detail: 'Python — 1 043 · HTML — 1 278 · CSS — 3 564 · JavaScript — 2 336. За каждой цифрой — интерфейс, логика и немало отладки.' },
+  commits: { number: '23 коммита', title: 'шагов в истории проекта', text: 'Модели товаров, пользователи, аутентификация, загрузка фотографий, админка, корзина и заказы.', detail: 'Git запомнил не только результат, но и сам путь: от first commit до методов отображения заказа.' },
+  olympiads: { number: '6 комплектов', title: 'олимпиадных задач', text: 'Муниципальные и пригласительные этапы, теория и программирование — задачи для 9–11 классов.', detail: 'Префиксные суммы, жадные алгоритмы, степени двойки, логика и поиск эффективного решения. Два таких приёма спрятаны в этой экспедиции.' },
+  project: { number: 'ArcheryShop', title: 'твой главный проект года', text: 'Полноценный интернет-магазин с каталогом, характеристиками товаров, регистрацией, JWT-аутентификацией и ролями.', detail: 'FastAPI + SQL + HTML/CSS/JS. Есть админка, загрузка изображений, корзина и заказы. Это уже настоящая fullstack-разработка.' },
+  skills: { number: 'Python + SQL', title: 'два инструмента в рюкзаке', text: 'Python помогает строить алгоритмы и серверную логику. SQL — хранить данные и находить именно то, что нужно.', detail: 'А в ArcheryShop к ним добавились HTML, CSS и JavaScript. Ты связал технологии в один работающий продукт.' }
+};
+
 function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -114,7 +124,8 @@ function loadState() {
       secrets: Array.isArray(saved.secrets) ? saved.secrets : [],
       achievements: Array.isArray(saved.achievements) ? saved.achievements : [],
       hints: Array.isArray(saved.hints) ? saved.hints : [],
-      mistakes: saved.mistakes && typeof saved.mistakes === 'object' ? saved.mistakes : {}
+      mistakes: saved.mistakes && typeof saved.mistakes === 'object' ? saved.mistakes : {},
+      openedGifts: Array.isArray(saved.openedGifts) ? saved.openedGifts : []
     };
   } catch {
     return { ...defaultState };
@@ -207,6 +218,8 @@ function updateUI() {
     ? 'Илья, пусть в новом году будет больше смелых идей,<br>сильных решений и задач, которые хочется решить.'
     : 'Пройди маршрут и найди секреты.<br>Здесь появится кое-что важное.';
   document.getElementById('finalButton').textContent = value === 100 ? 'Праздновать ещё раз ✦' : 'Вернуться к маршруту ↑';
+  document.getElementById('giftCounter').textContent = `Открыто: ${state.openedGifts.length} / 6`;
+  document.querySelectorAll('[data-gift]').forEach(gift => gift.classList.toggle('opened', state.openedGifts.includes(gift.dataset.gift)));
   renderMissions();
 }
 
@@ -360,6 +373,20 @@ function launchConfetti(count = 80) {
     else context.clearRect(0, 0, canvas.width, canvas.height);
   }
   draw();
+}
+
+function createGarland() {
+  const container = document.getElementById('garland');
+  const colors = ['#f3c94f', '#e94f37', '#9ed6c5', '#76bdea'];
+  for (let i = 0; i < 25; i++) {
+    const bulb = document.createElement('span');
+    bulb.className = 'garland-bulb';
+    bulb.style.left = `${i * 4.15}%`;
+    bulb.style.top = `${8 + Math.sin(i * .43) * 17 + (i % 3) * 2}px`;
+    bulb.style.setProperty('--bulb', colors[i % colors.length]);
+    bulb.style.animationDelay = `${(i % 5) * -.32}s`;
+    container.append(bulb);
+  }
 }
 
 function createSnow() {
@@ -516,6 +543,17 @@ document.getElementById('terminalForm').addEventListener('submit', event => {
 });
 
 document.getElementById('playArcade').addEventListener('click', () => document.getElementById('arcadeDialog').showModal());
+document.querySelector('.gifts-grid').addEventListener('click', event => {
+  const gift = event.target.closest('[data-gift]');
+  if (!gift) return;
+  const data = giftData[gift.dataset.gift];
+  if (!state.openedGifts.includes(gift.dataset.gift)) state.openedGifts.push(gift.dataset.gift);
+  saveState();
+  updateUI();
+  document.getElementById('giftContent').innerHTML = `<div class="modal-kicker">ПОДАРОК ОТКРЫТ / ИТОГ 2026</div><div class="gift-result">${data.number}</div><h2>${data.title}</h2><p>${data.text}</p><div class="gift-detail">${data.detail}</div>`;
+  document.getElementById('giftDialog').showModal();
+  playTone(620, .12);
+});
 document.getElementById('arcadeDialog').addEventListener('click', event => { if (event.target.id === 'startGame') startGame(); });
 document.getElementById('arcadeDialog').addEventListener('close', clearGame);
 
@@ -528,7 +566,7 @@ document.getElementById('resetProgress').addEventListener('click', () => documen
 document.getElementById('cancelReset').addEventListener('click', () => document.getElementById('confirmDialog').close());
 document.getElementById('confirmReset').addEventListener('click', () => {
   localStorage.removeItem(STORAGE_KEY);
-  state = { ...defaultState, solved: [], secrets: [], achievements: [], hints: [], mistakes: {} };
+  state = { ...defaultState, solved: [], secrets: [], achievements: [], hints: [], mistakes: {}, openedGifts: [] };
   starClicks = 0;
   brandClicks = 0;
   saveState();
@@ -554,5 +592,6 @@ document.addEventListener('keydown', event => {
   }
 });
 
+createGarland();
 createSnow();
 updateUI();

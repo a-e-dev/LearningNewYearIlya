@@ -19,7 +19,7 @@ python -m http.server 8000
 
 ```bash
 git init
-git add index.html styles.css app.js README.md .nojekyll
+git add index.html styles.css night.css app.js README.md .nojekyll
 git commit -m "Новогодняя код-экспедиция"
 git branch -M main
 git remote add origin https://github.com/ВАШ_ЛОГИН/ilya-new-year.git
