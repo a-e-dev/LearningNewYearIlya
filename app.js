@@ -105,10 +105,10 @@ const secretData = {
 };
 
 const giftData = {
-  hours: { number: '5 месяцев', title: 'ArcheryShop вырос на глазах', text: 'С июля по декабрь проект прошёл путь от первых моделей и базы данных до авторизации, админки, корзины и оформления заказов.', detail: 'Первый коммит — 24 июля. Последний в этом году — 24 декабря. Настоящий пет-проект, а не одно занятие.' },
+  hours: { number: '35+ уроков', title: '7 месяцев занятий', text: 'Семь месяцев мы разбирали Python и SQL, решали олимпиадные задачи и шаг за шагом создавали ArcheryShop.', detail: 'Больше 35 уроков: от первых конструкций языка до собственного fullstack-проекта с базой данных, авторизацией и заказами.' },
   code: { number: '8 221', title: 'строка исходного кода', text: 'Именно столько строк Python, HTML, CSS и JavaScript сейчас в основном репозитории ArcheryShop.', detail: 'Python — 1 043 · HTML — 1 278 · CSS — 3 564 · JavaScript — 2 336. За каждой цифрой — интерфейс, логика и немало отладки.' },
   commits: { number: '23 коммита', title: 'шагов в истории проекта', text: 'Модели товаров, пользователи, аутентификация, загрузка фотографий, админка, корзина и заказы.', detail: 'Git запомнил не только результат, но и сам путь: от first commit до методов отображения заказа.' },
-  olympiads: { number: '6 комплектов', title: 'олимпиадных задач', text: 'Муниципальные и пригласительные этапы, теория и программирование — задачи для 9–11 классов.', detail: 'Префиксные суммы, жадные алгоритмы, степени двойки, логика и поиск эффективного решения. Два таких приёма спрятаны в этой экспедиции.' },
+  olympiads: { number: '30+ задач', title: 'решено на олимпиадных заданиях', text: 'Муниципальные и пригласительные этапы, теория и программирование — больше 30 решённых олимпиадных задач для 9–11 классов.', detail: 'Префиксные суммы, жадные алгоритмы, степени двойки, логика и поиск эффективного решения. Два таких приёма спрятаны в этой экспедиции.' },
   project: { number: 'ArcheryShop', title: 'твой главный проект года', text: 'Полноценный интернет-магазин с каталогом, характеристиками товаров, регистрацией, JWT-аутентификацией и ролями.', detail: 'FastAPI + SQL + HTML/CSS/JS. Есть админка, загрузка изображений, корзина и заказы. Это уже настоящая fullstack-разработка.' },
   skills: { number: 'Python + SQL', title: 'два инструмента в рюкзаке', text: 'Python помогает строить алгоритмы и серверную логику. SQL — хранить данные и находить именно то, что нужно.', detail: 'А в ArcheryShop к ним добавились HTML, CSS и JavaScript. Ты связал технологии в один работающий продукт.' }
 };
@@ -545,14 +545,18 @@ document.getElementById('terminalForm').addEventListener('submit', event => {
 document.getElementById('playArcade').addEventListener('click', () => document.getElementById('arcadeDialog').showModal());
 document.querySelector('.gifts-grid').addEventListener('click', event => {
   const gift = event.target.closest('[data-gift]');
-  if (!gift) return;
+  if (!gift || document.querySelector('.gift.is-opening')) return;
   const data = giftData[gift.dataset.gift];
-  if (!state.openedGifts.includes(gift.dataset.gift)) state.openedGifts.push(gift.dataset.gift);
-  saveState();
-  updateUI();
-  document.getElementById('giftContent').innerHTML = `<div class="modal-kicker">ПОДАРОК ОТКРЫТ / ИТОГ 2026</div><div class="gift-result">${data.number}</div><h2>${data.title}</h2><p>${data.text}</p><div class="gift-detail">${data.detail}</div>`;
-  document.getElementById('giftDialog').showModal();
+  gift.classList.add('is-opening');
   playTone(620, .12);
+  setTimeout(() => {
+    if (!state.openedGifts.includes(gift.dataset.gift)) state.openedGifts.push(gift.dataset.gift);
+    saveState();
+    updateUI();
+    document.getElementById('giftContent').innerHTML = `<div class="modal-kicker">ПОДАРОК ОТКРЫТ / ИТОГ 2026</div><div class="gift-result">${data.number}</div><h2>${data.title}</h2><p>${data.text}</p><div class="gift-detail">${data.detail}</div>`;
+    document.getElementById('giftDialog').showModal();
+    gift.classList.remove('is-opening');
+  }, 420);
 });
 document.getElementById('arcadeDialog').addEventListener('click', event => { if (event.target.id === 'startGame') startGame(); });
 document.getElementById('arcadeDialog').addEventListener('close', clearGame);
