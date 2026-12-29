@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Новогодняя код-экспедиция для Ильи: Python, SQL, алгоритмы и немного магии.">
+  <title>Илья // Код-экспедиция 2025</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23e94f37%22/><path d=%22M32 10v44M13 21l38 22M13 43l38-22M23 14l9 8 9-8M23 50l9-8 9 8%22 stroke=%22white%22 stroke-width=%225%22 fill=%22none%22/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="brand" id="brand" aria-label="Илья.exe — кажется, здесь что-то есть">
+      <span class="brand-mark">И</span><span>ИЛЬЯ<span class="brand-dot">.</span>EXE</span>
+    </button>
+    <div class="top-progress">
+      <div class="progress-label"><span>ЭКСПЕДИЦИЯ</span><strong id="progressText">0%</strong></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <nav class="header-actions" aria-label="Навигация">
+      <button class="icon-button" id="soundToggle" aria-label="Включить звук" title="Звук">♪</button>
+      <button class="text-button" id="openAchievements">Награды <span id="achievementCount">0/8</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> УЧЕБНЫЙ ГОД 2025 / 26 <span class="eyebrow-line"></span> 10 КЛАСС</div>
+        <h1>Год, который<br>ты <span class="accent-word">закодил.<svg viewBox="0 0 300 16" aria-hidden="true"><path d="M3 11C65 2 186 3 296 8"/></svg></span></h1>
+        <p class="hero-lead">Илья, за бортом снег, впереди — семь испытаний.<br> Собери огни северного сияния и узнай, каким<br class="desktop-br"> запомнится этот год.</p>
+        <div class="hero-actions">
+          <button class="primary-button" id="startButton">Начать экспедицию <span>↗</span></button>
+          <div class="duration"><span class="clock-icon">◷</span><span>Один урок.<br><strong>Около 60 минут.</strong></span></div>
+        </div>
+        <div class="hero-tags"><span>PYTHON</span><span>SQL</span><span>АЛГОРИТМЫ</span><span>3 СЕКРЕТА</span></div>
+      </div>
+      <div class="hero-art" aria-label="Заснеженная обсерватория в горах">
+        <button class="north-star" id="northStar" aria-label="Полярная звезда">✦</button>
+        <div class="art-label">ОБСЕРВАТОРИЯ<br><strong>67° N / 33° E</strong></div>
+        <svg class="poster-art" viewBox="0 0 620 600" role="img" aria-hidden="true">
+          <path class="aurora aurora-one" d="M66 164C175 23 312 219 564 54"/>
+          <path class="aurora aurora-two" d="M58 206C191 69 335 239 577 104"/>
+          <circle class="moon" cx="478" cy="140" r="42"/>
+          <path class="mountain-back" d="M-20 373L155 175l91 110 80-94 178 189 136 45v186H-20z"/>
+          <path class="snow-cap" d="M86 256l69-81 91 110-44-19-25 17-25-46-33 42-17-8zM278 256l48-65 54 58-29-9-21 20-18-22z"/>
+          <path class="mountain-front" d="M-20 448L185 299l116 119 76-68 180 137 83-32v156H-20z"/>
+          <path class="hill" d="M-20 502c127-61 205-18 302-37 136-27 192-3 358 32v114H-20z"/>
+          <g class="observatory">
+            <path d="M314 369h153v118H314z"/>
+            <path d="M302 369h177l-23-22H326z"/>
+            <path d="M337 347a54 54 0 01108 0z"/>
+            <path d="M387 295h8v52h-8z"/>
+            <path class="dome-line" d="M347 333h88M391 293v54"/>
+            <path class="window" d="M334 393h31v35h-31zM414 393h31v35h-31z"/>
+            <path d="M376 434h30v53h-30z"/>
+            <path d="M320 487h144l18 13H302z"/>
+          </g>
+          <g class="trees">
+            <path d="M118 392l-44 86h26l-35 48h107l-37-48h27zM531 368l-38 77h22l-30 43h93l-32-43h23zM224 421l-29 59h18l-24 35h73l-25-35h18z"/>
+          </g>
+          <g class="snow-dots"><circle cx="102" cy="122" r="3"/><circle cx="246" cy="90" r="4"/><circle cx="361" cy="146" r="3"/><circle cx="543" cy="235" r="4"/><circle cx="72" cy="302" r="3"/><circle cx="265" cy="339" r="3"/><circle cx="490" cy="291" r="3"/></g>
+        </svg>
+        <div class="coordinates">ЭКСПЕДИЦИЯ № 010<br><span>ДОПУСК: ВЫДАН</span></div>
+      </div>
+      <div class="scroll-hint">ЛИСТАЙ ВНИЗ <span>↓</span></div>
+    </section>
+
+    <section class="route-section" id="route">
+      <div class="section-heading">
+        <div><div class="section-kicker">01 / МАРШРУТ</div><h2>Семь точек на карте.</h2></div>
+        <p>Каждая задача — часть общего кода.<br>Подсказки есть. Сдача — не вариант.</p>
+      </div>
+      <div class="route-layout">
+        <div class="mission-map" id="missionMap"></div>
+        <aside class="field-notes">
+          <div class="note-pin"></div>
+          <span class="handwritten">Полевые заметки</span>
+          <h3>Не только галочки</h3>
+          <p>На сайте спрятаны <strong>3 секрета</strong>. Они нужны для прохождения на 100%.</p>
+          <ul><li>Смотри на детали</li><li>Не бойся нажимать</li><li>Загляни в терминал</li></ul>
+          <div class="secret-progress"><span id="secretDots">○ ○ ○</span><strong id="secretText">0 / 3 найдено</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="arcade-section" id="arcade">
+      <div class="arcade-copy"><div class="section-kicker light">БОНУС / АРКАДА</div><h2>Поймай баг.<br>Спаси праздник.</h2><p>30 секунд. Красные баги ловим, зелёные коммиты пропускаем. Набери 15 очков и получи особую награду.</p><button class="light-button" id="playArcade">Играть <span>→</span></button><div class="best-score">ЛУЧШИЙ РЕЗУЛЬТАТ: <strong id="bestScore">0</strong></div></div>
+      <div class="arcade-illustration" aria-hidden="true"><div class="pixel-bug"><i></i><i></i><i></i><i></i><span>×</span></div><div class="pixel-bug small"><i></i><i></i><i></i><i></i><span>×</span></div><div class="arcade-code">if bug:<br>&nbsp;&nbsp;catch()<br><span>else:<br>&nbsp;&nbsp;celebrate()</span></div></div>
+    </section>
+
+    <section class="year-section" id="year">
+      <div class="section-heading"><div><div class="section-kicker">02 / ИТОГИ ГОДА</div><h2>Больше, чем просто код.</h2></div><p>Цифры важны. Но главное —<br>что за ними стоит.</p></div>
+      <div class="stats-grid">
+        <article class="stat-card red"><span class="stat-number">02</span><h3>языка в рюкзаке</h3><p>Python умеет считать. SQL — находить. Ты умеешь заставлять их работать вместе.</p><span class="stat-icon">{ }</span></article>
+        <article class="stat-card cream"><span class="stat-number">∞</span><h3>способов решить задачу</h3><p>Первое решение — рабочее. Следующее — короче. А потом начинается самое интересное.</p><span class="stat-icon">⌁</span></article>
+        <article class="stat-card navy"><span class="stat-number">0</span><h3>задач без объяснения</h3><p>Разбирали ошибки, строили гипотезы, искали закономерности. Так растёт разработчик.</p><span class="stat-icon">↗</span></article>
+        <article class="stat-card yellow"><span class="stat-number">10</span><h3>класс. Только начало.</h3><p>Впереди проекты, олимпиады и задачи, для которых ещё не написали условие.</p><span class="stat-icon">*</span></article>
+      </div>
+      <blockquote><span>«</span>Сильный разработчик — не тот, кто не ошибается.<br>А тот, кто знает, <strong>что делать дальше.</strong></blockquote>
+    </section>
+
+    <section class="final-section" id="finale">
+      <div class="final-content"><div class="section-kicker light">ФИНИШ / 2026</div><h2 id="finalTitle">Сияние ждёт.</h2><p id="finalText">Пройди маршрут и найди секреты.<br>Здесь появится кое-что важное.</p><div class="final-progress"><span id="finalPercent">0 / 100</span><div class="progress-track"><div class="progress-fill" id="finalFill"></div></div></div><button class="light-button" id="finalButton">Вернуться к маршруту ↑</button></div>
+      <div class="final-badge" id="finalBadge"><span>100</span><small>%</small><p>ГОД<br>ЗАКОДИРОВАН</p></div>
+    </section>
+  </main>
+
+  <footer><span>СДЕЛАНО С ЗАБОТОЙ И <span class="mono">clean_code</span></span><button id="openTerminal" title="Терминал">&gt;_</button><button id="resetProgress">Начать заново</button><span>2025 → 2026</span></footer>
+
+  <dialog id="missionDialog" class="modal mission-modal"><button class="modal-close" aria-label="Закрыть">×</button><div id="missionContent"></div></dialog>
+  <dialog id="achievementsDialog" class="modal achievements-modal"><button class="modal-close" aria-label="Закрыть">×</button><div class="modal-kicker">КОЛЛЕКЦИЯ</div><h2>Полка наград</h2><p class="modal-intro">Восемь историй, которые можно унести с собой.</p><div id="achievementGrid" class="achievement-grid"></div></dialog>
+  <dialog id="terminalDialog" class="modal terminal-modal"><button class="modal-close" aria-label="Закрыть">×</button><div class="terminal-title"><span>● ● ●</span> ILYA_OS — TERMINAL</div><div class="terminal-output" id="terminalOutput">Система готова. Введите <b>help</b>.<br></div><form id="terminalForm"><span>ilya@north:~$</span><input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Команда терминала"></form></dialog>
+  <dialog id="arcadeDialog" class="modal arcade-modal"><button class="modal-close" aria-label="Закрыть">×</button><div class="arcade-hud"><span>СЧЁТ: <strong id="arcadeScore">0</strong></span><span>ВРЕМЯ: <strong id="arcadeTime">30</strong></span></div><div id="gameField" class="game-field"><div class="game-message"><h2>Снежный дебаг</h2><p>Нажимай на красные баги: +1.<br>Зелёные коммиты: −2.</p><button class="primary-button" id="startGame">Поехали!</button></div></div></dialog>
+  <dialog id="confirmDialog" class="modal confirm-modal"><h2>Стереть прогресс?</h2><p>Все решения, награды и найденные секреты исчезнут.</p><div class="confirm-actions"><button class="secondary-button" id="cancelReset">Отмена</button><button class="primary-button" id="confirmReset">Да, начать заново</button></div></dialog>
+  <div class="toast-stack" id="toasts" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+</body>
+</html>
