@@ -547,6 +547,7 @@ document.querySelector('.gifts-grid').addEventListener('click', event => {
   const gift = event.target.closest('[data-gift]');
   if (!gift || document.querySelector('.gift.is-opening')) return;
   const data = giftData[gift.dataset.gift];
+  const pageScrollY = window.scrollY;
   gift.classList.add('is-opening');
   playTone(620, .12);
   setTimeout(() => {
@@ -555,6 +556,8 @@ document.querySelector('.gifts-grid').addEventListener('click', event => {
     updateUI();
     document.getElementById('giftContent').innerHTML = `<div class="modal-kicker">ПОДАРОК ОТКРЫТ / ИТОГ 2026</div><div class="gift-result">${data.number}</div><h2>${data.title}</h2><p>${data.text}</p><div class="gift-detail">${data.detail}</div>`;
     document.getElementById('giftDialog').showModal();
+    document.getElementById('giftDialog').focus({ preventScroll: true });
+    window.scrollTo({ top: pageScrollY, left: 0, behavior: 'instant' });
     gift.classList.remove('is-opening');
   }, 420);
 });
